@@ -4,8 +4,7 @@
     <strong>Bridge WhatsApp to AI — Securely, via Model Context Protocol</strong>
   </p>
   <p align="center">
-    <a href="https://whats-mcp.xyz">🌐 Live Demo</a> · 
-    <a href="https://app.whats-mcp.xyz">📱 User Portal</a> · 
+    <a href="https://app.whats-mcp.xyz">🌐 Live Demo</a> · 
     <a href="https://mcp.whats-mcp.xyz">🔌 MCP Endpoint</a>
   </p>
 </p>
