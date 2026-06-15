@@ -1,0 +1,10 @@
+# Caddy — Reverse proxy + HTTPS تلقائي (Let's Encrypt)
+# يُصدر الشهادات تلقائياً بمجرد أن تشير DNS للخادم.
+
+mcp.whats-mcp.xyz {
+	reverse_proxy localhost:3002
+}
+
+app.whats-mcp.xyz {
+	reverse_proxy localhost:3000
+}

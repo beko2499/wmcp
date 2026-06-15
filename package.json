@@ -1,0 +1,16 @@
+{
+  "name": "wmcp",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "build": "pnpm -r build",
+    "db:generate": "pnpm --filter @wmcp/db db:generate",
+    "db:migrate": "pnpm --filter @wmcp/db db:migrate",
+    "db:push": "pnpm --filter @wmcp/db db:push"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

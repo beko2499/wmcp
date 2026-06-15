@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000000;
+  color: #e6e6e9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Selection */
+::selection {
+  background: rgba(34, 227, 211, 0.3);
+  color: #ffffff;
+}
+
+/* Thin neon scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #26262b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34343a;
+}
+
+@layer components {
+  /* Gradient text using the neon brand gradient */
+  .text-gradient {
+    background: linear-gradient(90deg, #22e3d3 0%, #34d0ff 45%, #8af56a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-hover {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .glass-hover:hover {
+    border-color: rgba(34, 227, 211, 0.4);
+    box-shadow: 0 0 32px rgba(34, 227, 211, 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Primary neon button */
+  .btn-neon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #00110f;
+    background: linear-gradient(90deg, #22e3d3 0%, #34d0ff 50%, #8af56a 100%);
+    border-radius: 0.75rem;
+    transition: box-shadow 0.3s ease, transform 0.15s ease, filter 0.3s ease;
+  }
+  .btn-neon:hover {
+    box-shadow: 0 0 28px rgba(34, 227, 211, 0.5);
+    filter: brightness(1.06);
+  }
+  .btn-neon:active {
+    transform: translateY(1px);
+  }
+
+  /* Secondary / ghost button with neon outline */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: #e6e6e9;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.75rem;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(34, 227, 211, 0.5);
+    background: rgba(34, 227, 211, 0.06);
+  }
+}

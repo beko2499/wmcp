@@ -1,0 +1,92 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wmcp_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wmcp_user
+      POSTGRES_PASSWORD: wmcp_pass
+      POSTGRES_DB: wmcp_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wmcp_user -d wmcp_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: wmcp_redis
+    restart: unless-stopped
+    command: redis-server --save 60 1 --loglevel warning
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  whatsapp-service:
+    build:
+      context: ./packages/whatsapp-service
+      dockerfile: Dockerfile
+    container_name: wmcp_whatsapp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql://wmcp_user:wmcp_pass@postgres:5432/wmcp_db
+      - REDIS_URL=redis://redis:6379
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  mcp-server:
+    build:
+      context: ./packages/mcp-server
+      dockerfile: Dockerfile
+    container_name: wmcp_mcp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql://wmcp_user:wmcp_pass@postgres:5432/wmcp_db
+      - REDIS_URL=redis://redis:6379
+      - WA_SERVICE_URL=http://whatsapp-service:3001
+    ports:
+      - "3002:3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      whatsapp-service:
+        condition: service_started
+
+  user-portal:
+    build:
+      context: ./packages/user-portal
+      dockerfile: Dockerfile
+    container_name: wmcp_portal
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql://wmcp_user:wmcp_pass@postgres:5432/wmcp_db
+      - WA_SERVICE_URL=http://whatsapp-service:3001
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
